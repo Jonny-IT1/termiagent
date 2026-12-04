@@ -34,7 +34,8 @@ def view_file(file_path: str, start_line: Optional[int] = 1, end_line: Optional[
 
     output = [f"--- File: {file_path} (Lines {s_line}-{e_line} of {total_lines}) ---"]
     for idx in range(s_line - 1, e_line):
-        output.append(f"{idx + 1:4d} | {lines[idx].rstrip('\n')}")
+        line = lines[idx].rstrip("\n")
+        output.append(f"{idx + 1:4d} | {line}")
 
     return "\n".join(output)
 
